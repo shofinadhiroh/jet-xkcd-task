@@ -1,0 +1,6 @@
+name: "xkcd"
+profile: "xkcd"
+
+models:
+  xkcd:
+    +materialized: table

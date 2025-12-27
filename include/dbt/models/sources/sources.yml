@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: xkcd
+    database: jet100-482301
+    schema: xkcd
+    tables:
+      - name: xkcd_raw
+        description: "Raw xkcd data loaded from GCS by Airflow."

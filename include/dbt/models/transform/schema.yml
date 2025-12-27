@@ -1,0 +1,84 @@
+version: 2
+
+models:
+  - name: stg_xkcd_comics
+    description: "Cleaned, typed staging table for XKCD comics"
+    columns:
+      - name: comic_num
+        description: "XKCD comic number (natural key)"
+        tests:
+          - not_null
+          - unique
+      - name: title
+        description: "Comic title"
+        tests:
+          - not_null
+      - name: published_date
+        description: "Publication date derived from year/month/day"
+        tests:
+          - not_null
+
+  - name: dim_comic
+    description: "Comic dimension – one row per comic"
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - comic_num
+    columns:
+      - name: comic_key
+        description: "Surrogate key for the comic"
+        tests:
+          - not_null
+          - unique
+      - name: comic_num
+        description: "XKCD comic number (natural key)"
+        tests:
+          - not_null
+          - unique
+      - name: published_date_key
+        description: "FK to dim_date.date_key for the published date"
+        tests:
+          - not_null
+
+  - name: dim_date
+    description: "Date dimension – one row per calendar date"
+    columns:
+      - name: date_key
+        description: "Surrogate key in YYYYMMDD format"
+        tests:
+          - not_null
+          - unique
+      - name: date
+        description: "Full calendar date"
+        tests:
+          - not_null
+          - unique
+
+  - name: fct_comic_metrics_daily
+    description: "Fact table with daily metrics per comic"
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - comic_key
+            - date_key
+    columns:
+      - name: comic_key
+        description: "FK to dim_comic"
+        tests:
+          - not_null
+      - name: date_key
+        description: "FK to dim_date"
+        tests:
+          - not_null
+      - name: views
+        description: "Daily views per comic"
+        tests:
+          - not_null
+      - name: cost_eur
+        description: "Estimated cost in EUR to create the comic"
+        tests:
+          - not_null
+      - name: review_score
+        description: "Randomised customer review score (1–10)"
+        tests:
+          - not_null
