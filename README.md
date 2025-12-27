@@ -43,6 +43,7 @@ BUCKET_NAME = "bucket_jet100"      # your GCS bucket
 BQ_PROJECT_ID = "your-project-id"  # your GCP project id
 BQ_DATASET_ID = "xkcd"             # your BigQuery dataset
 BQ_RAW_TABLE_ID = "xkcd_raw"       # raw table name
+```
 
 Install Dependencies
 =====================
@@ -51,7 +52,11 @@ In `requirements.txt`:
 
 ```txt
 requests
-astronomer-cosmos[dbt-bigquery]==1.0.3
+astronomer-cosmos==1.0.3
+
+dbt-core==1.7.9
+dbt-bigquery==1.7.9
+```
 
 Local Credentials Setup
 ========================
@@ -76,4 +81,5 @@ Then, from the project root, start the Airflow environment:
 
 ```txt
 astro dev start
+```
 
